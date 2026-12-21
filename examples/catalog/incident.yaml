@@ -1,0 +1,22 @@
+apiVersion: snctl/v1alpha1
+kind: Resource
+metadata:
+  name: incident
+  aliases: [inc]
+spec:
+  table: incident
+  key: number
+  actions: [list, get, describe, watch, count, url]
+  listWhere:
+    active: true
+  orderBy: [priority, number]
+  columns: [number, priority, state, team, summary]
+  wide: [updated]
+  fields:
+    number:   {column: number, type: string}
+    priority: {column: priority, type: string, filter: true, choices: ["1", "2", "3", "4", "5"]}
+    state:    {column: state, type: string, filter: true}
+    team:     {column: assignment_group.name, type: string, filter: true}
+    summary:  {column: short_description, type: string}
+    updated:  {column: sys_updated_on, type: timestamp}
+    active:   {column: active, type: boolean, filter: true}

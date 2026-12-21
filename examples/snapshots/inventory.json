@@ -1,0 +1,29 @@
+{
+  "id": "inv-602",
+  "scope": {
+    "platform": "macos"
+  },
+  "capturedAt": "2026-12-02T12:05:00Z",
+  "complete": true,
+  "count": 3,
+  "rows": [
+    {
+      "device": "DEV-001",
+      "platform": "macos",
+      "hostname": "mac-01",
+      "osVersion": "26.1"
+    },
+    {
+      "device": "DEV-002",
+      "platform": "macos",
+      "hostname": "mac-02",
+      "osVersion": "26.1"
+    },
+    {
+      "device": "DEV-004",
+      "platform": "macos",
+      "hostname": "mac-04",
+      "osVersion": "26.1"
+    }
+  ]
+}

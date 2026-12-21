@@ -1,0 +1,18 @@
+apiVersion: snctl/v1alpha1
+kind: Resource
+metadata:
+  name: inventory
+  aliases: [inv]
+spec:
+  table: u_example_device_inventory
+  key: device
+  actions: [list, get, describe, count, url]
+  orderBy: [device]
+  columns: [device, hostname, platform, osVersion]
+  wide: [seen]
+  fields:
+    device:    {column: u_device_id, type: string, filter: true}
+    hostname:  {column: u_hostname, type: string, filter: true}
+    platform:  {column: u_platform, type: string, filter: true}
+    osVersion: {column: u_os_version, type: string}
+    seen:      {column: u_last_seen, type: timestamp}

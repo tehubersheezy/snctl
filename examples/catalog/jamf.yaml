@@ -1,0 +1,19 @@
+apiVersion: snctl/v1alpha1
+kind: Source
+metadata:
+  name: jamf
+spec:
+  resource: inventory
+  maxAgeSeconds: 21600
+  maxSkewSeconds: 900
+  scope:
+    platform: macos
+  identity: [device]
+  mapping:
+    device: deviceId
+    platform: platform
+    hostname: computerName
+    osVersion: osVersion
+  compare:
+    hostname: report
+    osVersion: propose

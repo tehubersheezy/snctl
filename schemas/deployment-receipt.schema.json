@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "snctl DeploymentReceipt · v1alpha1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "snctl/v1alpha1"
+    },
+    "kind": {
+      "const": "DeploymentReceipt"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "sequence",
+        "outcome",
+        "observedAt",
+        "change",
+        "run",
+        "revision",
+        "digest",
+        "evidence"
+      ],
+      "properties": {
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "service",
+            "environment",
+            "cluster",
+            "namespace",
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "service": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "environment": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "cluster": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "namespace": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "kind": {
+              "enum": [
+                "Deployment",
+                "DaemonSet",
+                "StatefulSet"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            }
+          }
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "rolled_back"
+          ]
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "change": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^https://[a-zA-Z0-9.-]+(:[0-9]{1,5})?(/[^\\s?#]*)?$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "^https://[a-zA-Z0-9.-]+(:[0-9]{1,5})?(/[^\\s?#]*)?$"
+        },
+        "rollbackOf": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$"
+        }
+      },
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "rolled_back"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rollbackOf"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "rollbackOf"
+          ]
+        }
+      }
+    }
+  }
+}

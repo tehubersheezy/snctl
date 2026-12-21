@@ -1,0 +1,20 @@
+apiVersion: snctl/v1alpha1
+kind: DeploymentReceipt
+metadata:
+  name: deploy-842
+spec:
+  target:
+    service: payments
+    environment: sandbox
+    cluster: sand-east
+    namespace: payments
+    kind: Deployment
+    name: payments-api
+  sequence: 842
+  outcome: succeeded
+  observedAt: "2026-12-02T12:04:00Z"
+  change: CHG0012345
+  run: https://ci.example.invalid/runs/842
+  revision: "6b53aad6951c2850bbfa84c20c77bf5cf7e4b102"
+  digest: sha256:fdb85ae7897da550864c026ea90a9d479d5289ac74ec47b2205bb4f1f1d7e182
+  evidence: https://ci.example.invalid/runs/842/evidence

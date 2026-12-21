@@ -1,0 +1,29 @@
+{
+  "id": "jamf-184",
+  "scope": {
+    "platform": "macos"
+  },
+  "capturedAt": "2026-12-02T12:00:00Z",
+  "complete": true,
+  "count": 3,
+  "rows": [
+    {
+      "deviceId": "DEV-001",
+      "platform": "macos",
+      "computerName": "mac-01",
+      "osVersion": "26.1"
+    },
+    {
+      "deviceId": "DEV-002",
+      "platform": "macos",
+      "computerName": "mac-02",
+      "osVersion": "26.2"
+    },
+    {
+      "deviceId": "DEV-003",
+      "platform": "macos",
+      "computerName": "mac-03",
+      "osVersion": "26.1"
+    }
+  ]
+}

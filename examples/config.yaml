@@ -1,0 +1,17 @@
+apiVersion: snctl/v1alpha1
+kind: Config
+currentContext: sandbox
+contexts:
+  sandbox:
+    server: https://sandbox.example.invalid
+    auth:
+      type: tokenEnv
+      variable: SNCTL_SANDBOX_TOKEN
+    catalog: ./catalog
+    operations:
+      whoami: /api/x_example/sre/v1/whoami
+      changeDecision: /api/x_example/sre/v1/change-decisions
+      deployments: /api/x_example/sre/v1/deployments
+      snapshots: /api/x_example/sre/v1/snapshots
+      integrations: /api/x_example/sre/v1/integrations
+    writes: []

@@ -1,0 +1,15 @@
+apiVersion: snctl/v1alpha1
+kind: Resource
+metadata:
+  name: change
+  aliases: [chg]
+spec:
+  table: change_request
+  key: number
+  actions: [list, get, describe, url]
+  columns: [number, state, approval, summary]
+  fields:
+    number:   {column: number, type: string}
+    state:    {column: state, type: string, filter: true}
+    approval: {column: approval, type: string, filter: true}
+    summary:  {column: short_description, type: string}
